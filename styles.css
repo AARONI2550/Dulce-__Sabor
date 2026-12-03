@@ -26,3 +26,31 @@ section{scroll-margin-top:100px}.hero{min-height:610px;padding:80px clamp(22px,8
 
 
 
+
+/* La imagen del juego cubre toda la sección principal */
+.hero{
+  position:relative;
+  isolation:isolate;
+  background-image:url("fon1.jpg");
+  background-position:center;
+  background-size:cover;
+}
+.hero::before{
+  content:"";
+  position:absolute;
+  inset:0;
+  z-index:-1;
+  background:rgba(255,250,245,.78);
+}
+.hero-art{
+  overflow:visible;
+  border-radius:0;
+  background:none;
+  box-shadow:none;
+}
+.hero-art::before{display:none}
+.hero-art .hero-blob,
+.hero-art .hero-dessert,
+.hero-art .hero-waffle,
+.hero-art .hero-drink{display:block}
+
